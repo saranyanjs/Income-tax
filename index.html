@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A visually appealing and responsive income tax calculator to find standard deductions, income tax amount, and final take-home salary.">
+    <title>Tax & Savings Calculator</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator-header">
+            <h2>Financial Calculator</h2>
+            <p>Calculate your income tax and final take-home salary.</p>
+        </div>
+        
+        <div class="input-card">
+            <div class="input-group">
+                <label for="salaryInput">Annual Salary (₹)</label>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">₹</span>
+                    <input type="number" id="salaryInput" placeholder="e.g. 800,000" min="0" step="1000">
+                </div>
+            </div>
+
+            <div class="input-group flex-group">
+                <div class="input-half">
+                    <label for="deductionType">Deduction Type</label>
+                    <div class="select-wrapper">
+                        <select id="deductionType" class="custom-select" onchange="updateDeductionSymbol()">
+                            <option value="amount">Fixed Amount</option>
+                            <option value="percentage">Percentage</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-half">
+                    <label for="deductionInput">Deduction Value</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol" id="deductionSymbol">₹</span>
+                        <input type="number" id="deductionInput" value="150000" min="0" step="any">
+                    </div>
+                </div>
+            </div>
+            
+            <button id="calculateBtn" onclick="calculateFinance()">
+                <span>Calculate Options</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+        </div>
+
+        <div id="resultsArea" class="results-card hidden">
+            <div class="result-row">
+                <div class="result-label">
+                    <span class="dot standard"></span>
+                    Standard Deduction
+                </div>
+                <div class="result-value" id="deductionVal">₹150,000</div>
+            </div>
+            
+            <div class="result-row">
+                <div class="result-label">
+                    <span class="dot sav"></span>
+                    Salary after Deduction
+                </div>
+                <div class="result-value" id="savVal">₹0</div>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="result-row warning">
+                <div class="result-label">
+                    <span class="dot tax"></span>
+                    Income Tax Amount
+                </div>
+                <div class="result-value" id="taxVal">₹0</div>
+            </div>
+            
+            <div class="result-row highlight">
+                <div class="result-label">Final Take-Home Salary</div>
+                <div class="result-value" id="finalSalVal">₹0</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
